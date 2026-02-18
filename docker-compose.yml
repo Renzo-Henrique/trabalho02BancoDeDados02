@@ -1,0 +1,19 @@
+# docker-compose.yml
+services:
+  mongodb:
+    image: mongodb/mongodb-community-server:latest
+    container_name: mongo_secure
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      # Credenciais do Administrador do Sistema (Root)
+      - MONGODB_INITDB_ROOT_USERNAME=admin
+      - MONGODB_INITDB_ROOT_PASSWORD=adminpass
+      - MONGODB_INITDB_DATABASE=bank_information
+    volumes:
+      - mongo_data:/data/db
+      - ./docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
+
+volumes:
+  mongo_data:
