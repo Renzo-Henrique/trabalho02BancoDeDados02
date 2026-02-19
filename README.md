@@ -95,6 +95,17 @@ docker-compose stop
 
 Abaixo estão os comandos para validar se as permissões estão funcionando conforme o esperado via `mongosh`.
 
+### 0. Acesso Indevido
+Acessar com usuário e/ou senha errada retorna falha de autenticação.
+```bash
+docker exec -it mongo_secure mongosh -u admin -p senhaErrada --authenticationDatabase
+# MongoServerError: Authentication failed.
+
+docker exec -it mongo_secure mongosh -u usuario -p senhaErrada --authenticationDatabase 
+# MongoServerError: Authentication failed.
+
+```
+
 ### 1. Acesso como Administrador (Total)
 
 O administrador de infraestrutura deve conseguir listar todos os bancos.
@@ -348,12 +359,12 @@ Caso deseje limpar o ambiente para uma nova demonstração do zero:
 
 ## Matriz de Permissões Implementada
 
-| Usuário | Database | Role | Permissão Principal |
-| --- | --- | --- | --- |
-| `admin` | -- | -- | Gerenciamento total de DBs |
-| `gerente` | `bank_information` | `readWrite` | Leitura e Escrita total |
-| `leitor` | `bank_information` | `read` | Leitura total |
-| `auditor` | `bank_information` | `role_restrita` | Leitura total + Escrita na coleção ''customer'' |
-| `reduced_access` | `reduced_database` | `readWrite` | Leitura e Escrita total |
+| Usuário | Senha | Database | Role | Permissão Principal |
+| --- | --- | --- | --- | --- |
+| `admin` | adminpass | -- | -- | Gerenciamento total de DBs |
+| `gerente` | 1234 | `bank_information` | `readWrite` | Leitura e Escrita total |
+| `leitor` | 1234 | `bank_information` | `read` | Leitura total |
+| `auditor` | 1234 | `bank_information` | `role_restrita` | Leitura total + Escrita na coleção ''customer'' |
+| `reduced_access` | 1234 | `reduced_database` | `readWrite` | Leitura e Escrita total |
 
 ---
